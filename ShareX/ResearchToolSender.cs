@@ -37,7 +37,7 @@ using System.Threading.Tasks;
 
 namespace ShareX
 {
-    /// <summary>Adds screenshots to the Inbox of Hirn³ - a digital knowledge base by Olaf Guertel, a web app running on this computer.</summary>
+    /// <summary>Adds screenshots to the drafts of Hirn³ - a digital knowledge base by Olaf Guertel, a web app running on this computer.</summary>
     public static class ResearchToolSender
     {
         private static readonly HttpClient client = new HttpClient(new SocketsHttpHandler()
@@ -72,7 +72,7 @@ namespace ShareX
                     string page = await GetPageAsync(baseURL, toolFolder);
                     string draft = await SendAsync(baseURL, page, data, fileName);
                     DebugHelper.WriteLine($"Image sent to Hirn³: {fileName} (draft {draft})");
-                    ShowNotification("Added to the Inbox. Click to open Hirn³.", baseURL.AbsoluteUri, filePath);
+                    ShowNotification("Added to drafts, not reviewed yet. Click to open Hirn³.", baseURL.AbsoluteUri, filePath);
                 }
                 catch (HttpRequestException e) when (e.HttpRequestError == HttpRequestError.ConnectionError)
                 {
