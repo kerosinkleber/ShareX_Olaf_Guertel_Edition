@@ -1,3 +1,49 @@
+# ShareXOG - ShareX, Olaf Guertel Edition
+
+> **This is a fork of [ShareX](https://github.com/ShareX/ShareX), not the official ShareX.** It is a personal version by Olaf Guertel
+> (branch [`browser-url`](https://github.com/kerosinkleber/ShareX_Olaf_Guertel_Edition/tree/browser-url)).
+> It is not affiliated with or supported by the ShareX project. For the original program, downloads, support and documentation go to
+> [getsharex.com](https://getsharex.com) and [github.com/ShareX/ShareX](https://github.com/ShareX/ShareX).
+
+## What this fork adds
+
+**1. Browser address of a capture.** When you capture a browser window (tested with Brave), ShareXOG reads the page address and uses it:
+
+- in file names: the new codes `%url` and `%urlhost`
+- as a column in the history window
+- as `dc:source` (XMP metadata) in saved PNG and JPEG files; the pixels are not changed
+
+**2. Send to Hirn³.** A new after-capture task posts the screenshot to the Inbox ("drafts") of
+[Hirn³](https://github.com/kerosinkleber/Hirn3), a knowledge base that runs on your own computer, and starts it if needed.
+The address must be on this computer (default `http://127.0.0.1:8765/`); it is set in the task settings.
+
+**3. Own identity, so it can live next to ShareX.** The program is `ShareXOG.exe` with its own name, its own single-instance mutex,
+its own shortcut names, and **automatic update check is off by default** (official updates would replace the fork).
+
+Everything else is ShareX as it is. Capture, upload, editor and workflows are unchanged.
+
+## Branches
+
+| Branch | Content |
+|---|---|
+| `browser-url` | the fork: ShareX plus the changes above (this is the one to use) |
+| `develop` | follows the official ShareX `develop` without changes |
+
+## Build
+
+Build the solution with the .NET SDK for the target framework named in `ShareX/ShareX.csproj`. The program is `ShareXOG.exe`.
+There are no ready-made downloads here.
+
+## License
+
+Like ShareX, GNU General Public License v3 (see [LICENSE.txt](LICENSE.txt)). The original copyright notices stay.
+
+---
+
+# About ShareX (original README)
+
+The following is the README of the official ShareX project. Badges, download links and the Discord server there belong to the original project, not to this fork.
+
 <p align="center"><a href="https://getsharex.com"><img src="https://getsharex.com/img/ShareX_Banner.png" alt="ShareX Banner"/></a></p>
 <h3 align="center">Screen capture, file sharing and productivity tool</h3>
 <br>
