@@ -33,8 +33,8 @@ namespace ShareX;
 
 internal static class ApplicationInfo
 {
-    internal const string Name = "ShareX";
-    internal const string MutexName = "82E6AC09-0FEF-4390-AD9F-0DD3F5561EFC";
+    internal const string Name = "ShareX_Olaf_Guertel_Edition";
+    internal const string MutexName = "5C0B8E5E-3A0D-4C0B-9B39-0E1D7C9A62F4";
     internal static readonly string PipeName = $"{Environment.MachineName}-{Environment.UserName}-{Name}";
 
     internal const ShareXBuild Build =

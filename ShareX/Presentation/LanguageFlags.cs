@@ -54,7 +54,7 @@ public static class LanguageFlags
 
         try
         {
-            using Stream stream = AssetLoader.Open(new Uri($"avares://ShareX/Resources/Flags/{countryCode}.svg"));
+            using Stream stream = AssetLoader.Open(new Uri($"avares://ShareXOG/Resources/Flags/{countryCode}.svg"));
             return SvgImage.Load(stream);
         }
         catch (Exception e)

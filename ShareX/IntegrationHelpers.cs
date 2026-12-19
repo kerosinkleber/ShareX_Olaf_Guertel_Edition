@@ -417,12 +417,12 @@ namespace ShareX
 
         public static bool CheckSendToMenuButton()
         {
-            return ShortcutHelpers.CheckShortcut(Environment.SpecialFolder.SendTo, "ShareX", Environment.ProcessPath);
+            return ShortcutHelpers.CheckShortcut(Environment.SpecialFolder.SendTo, ApplicationInfo.Name, Environment.ProcessPath);
         }
 
         public static bool CreateSendToMenuButton(bool create)
         {
-            return ShortcutHelpers.SetShortcut(create, Environment.SpecialFolder.SendTo, "ShareX", Environment.ProcessPath);
+            return ShortcutHelpers.SetShortcut(create, Environment.SpecialFolder.SendTo, ApplicationInfo.Name, Environment.ProcessPath);
         }
 
         public static bool CheckSteamShowInApp()
