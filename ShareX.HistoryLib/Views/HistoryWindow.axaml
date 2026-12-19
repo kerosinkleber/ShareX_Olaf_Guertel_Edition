@@ -193,6 +193,10 @@
                                         <TextBlock Classes="column-header" Text="{x:Static localization:Strings.HistoryWindow_WindowTitle}"/>
                                         <Thumb Classes="column-resizer" DragDelta="OnColumnResizerDragDelta" DragCompleted="OnColumnResizerDragCompleted"/>
                                     </Panel>
+                                    <Panel history:HistoryColumnsPanel.Column="BrowserURL">
+                                        <TextBlock Classes="column-header" Text="{x:Static localization:Strings.HistoryWindow_BrowserURL}"/>
+                                        <Thumb Classes="column-resizer" DragDelta="OnColumnResizerDragDelta" DragCompleted="OnColumnResizerDragCompleted"/>
+                                    </Panel>
                                     <Panel history:HistoryColumnsPanel.Column="Tag">
                                         <TextBlock Classes="column-header" Text="{x:Static localization:Strings.HistoryWindow_Tag}"/>
                                         <Thumb Classes="column-resizer" DragDelta="OnColumnResizerDragDelta" DragCompleted="OnColumnResizerDragCompleted"/>
@@ -249,6 +253,9 @@
                                                 <TextBlock history:HistoryColumnsPanel.Column="WindowTitle"
                                                            Classes="history-cell"
                                                            Text="{Binding TagsWindowTitle}"/>
+                                                <TextBlock history:HistoryColumnsPanel.Column="BrowserURL"
+                                                           Classes="history-cell"
+                                                           Text="{Binding TagsBrowserURL}"/>
                                                 <TextBlock history:HistoryColumnsPanel.Column="Tag"
                                                            Classes="history-cell"
                                                            Text="{Binding Tag}"/>

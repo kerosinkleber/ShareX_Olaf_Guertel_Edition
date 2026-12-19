@@ -472,6 +472,9 @@ namespace ShareX.HelpersLib.Localization {
         public static string AfterCaptureTasks_SendImageToPrinter {
             get { return ResourceManager.GetString("AfterCaptureTasks_SendImageToPrinter", resourceCulture); }
         }
+        public static string AfterCaptureTasks_SendToResearchTool {
+            get { return ResourceManager.GetString("AfterCaptureTasks_SendToResearchTool", resourceCulture); }
+        }
         public static string AfterCaptureTasks_ShowAfterCaptureWindow {
             get { return ResourceManager.GetString("AfterCaptureTasks_ShowAfterCaptureWindow", resourceCulture); }
         }
@@ -1366,6 +1369,8 @@ namespace ShareX.HelpersLib.Localization {
         public static string ToastWindowMonitor_ActiveMonitor => ResourceManager.GetString("ToastWindowMonitor_ActiveMonitor", resourceCulture);
         public static string ToastWindowMonitor_PrimaryMonitor => ResourceManager.GetString("ToastWindowMonitor_PrimaryMonitor", resourceCulture);
         public static string HotkeyType_PixelEditor => ResourceManager.GetString("HotkeyType_PixelEditor", resourceCulture);
+        public static string ReplCodeMenuEntry_url_Browser_URL => ResourceManager.GetString("ReplCodeMenuEntry_url_Browser_URL", resourceCulture);
+        public static string ReplCodeMenuEntry_urlhost_Browser_URL_host => ResourceManager.GetString("ReplCodeMenuEntry_urlhost_Browser_URL_host", resourceCulture);
         public static string RegionCaptureAction_CaptureSelection => ResourceManager.GetString("RegionCaptureAction_CaptureSelection", resourceCulture);
     }
 }

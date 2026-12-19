@@ -629,13 +629,19 @@ namespace ShareX
             Info.Metadata.Image = Image;
 
             if (Info.TaskSettings.AfterCaptureJob.HasFlagAny(AfterCaptureTasks.SaveImageToFile, AfterCaptureTasks.SaveImageToFileWithDialog, AfterCaptureTasks.DoOCR,
-                AfterCaptureTasks.UploadImageToHost, AfterCaptureTasks.AnalyzeImage))
+                AfterCaptureTasks.UploadImageToHost, AfterCaptureTasks.AnalyzeImage, AfterCaptureTasks.SendToResearchTool))
             {
                 ImageData imageData = TaskHelpers.PrepareImage(Image, Info.TaskSettings);
                 Data = imageData.ImageStream;
+
+                if (Info.TaskSettings.AdvancedSettings.SaveBrowserURLInImage)
+                {
+                    imageData.SourceURL = Info.Metadata.BrowserURL;
+                }
+
                 Info.FileName = Path.ChangeExtension(Info.FileName, imageData.ImageFormat.GetFileExtension());
 
-                if (Info.TaskSettings.AfterCaptureJob.HasFlagAny(AfterCaptureTasks.SaveImageToFile, AfterCaptureTasks.AnalyzeImage))
+                if (Info.TaskSettings.AfterCaptureJob.HasFlagAny(AfterCaptureTasks.SaveImageToFile, AfterCaptureTasks.AnalyzeImage, AfterCaptureTasks.SendToResearchTool))
                 {
                     string screenshotsFolder = TaskHelpers.GetScreenshotsFolder(Info.TaskSettings, Info.Metadata);
                     string filePath = TaskHelpers.HandleExistsFile(screenshotsFolder, Info.FileName, Info.TaskSettings);
@@ -785,6 +791,12 @@ namespace ShareX
                 if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.ScanQRCode) && Info.DataType == EDataType.Image)
                 {
                     TaskHelpers.OpenQRCodeScanFromImageFile(Info.FilePath);
+                }
+
+                if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.SendToResearchTool) && Info.DataType == EDataType.Image)
+                {
+                    ResearchToolSender.SendFile(Info.FilePath, Info.TaskSettings.AdvancedSettings.ResearchToolURL,
+                        Info.TaskSettings.AdvancedSettings.ResearchToolFolder);
                 }
             }
 

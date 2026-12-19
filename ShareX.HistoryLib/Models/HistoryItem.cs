@@ -73,6 +73,20 @@ namespace ShareX.HistoryLib
         }
 
         [JsonIgnore]
+        public string TagsBrowserURL
+        {
+            get
+            {
+                if (Tags != null && Tags.TryGetValue("BrowserURL", out string value))
+                {
+                    return value;
+                }
+
+                return null;
+            }
+        }
+
+        [JsonIgnore]
         public bool Favorite
         {
             get

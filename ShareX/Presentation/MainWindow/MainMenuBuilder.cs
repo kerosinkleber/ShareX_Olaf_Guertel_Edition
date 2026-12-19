@@ -455,6 +455,7 @@ internal sealed class MainMenuBuilder
         AfterCaptureTasks.ShowBeforeUploadWindow => AppIcons.Window,
         AfterCaptureTasks.UploadImageToHost => AppIcons.CloudUpload,
         AfterCaptureTasks.DeleteFile => AppIcons.Trash,
+        AfterCaptureTasks.SendToResearchTool => AppIcons.Send,
         _ => AppIcons.Circle
     };
 

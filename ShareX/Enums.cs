@@ -161,7 +161,8 @@ namespace ShareX
         DoOCR = 1 << 19,
         ShowBeforeUploadWindow = 1 << 20,
         UploadImageToHost = 1 << 21,
-        DeleteFile = 1 << 22
+        DeleteFile = 1 << 22,
+        SendToResearchTool = 1 << 23
     }
 
     [Flags]

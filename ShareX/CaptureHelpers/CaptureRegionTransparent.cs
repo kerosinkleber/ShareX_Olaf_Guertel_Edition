@@ -39,6 +39,8 @@ namespace ShareX
         // Gives the compositor a frame to remove the selection window before the screen is captured.
         private const int CaptureDelay = 50;
 
+        protected override bool ReadBrowserURLAtStart => false;
+
         protected override TaskMetadata Execute(TaskSettings taskSettings)
         {
             return null;

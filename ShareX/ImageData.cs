@@ -38,12 +38,25 @@ namespace ShareX
         public MemoryStream ImageStream { get; set; }
         public EImageFormat ImageFormat { get; set; }
 
+        /// <summary>Written only to the saved file. <see cref="ImageStream"/> is also used for uploading, so it stays unchanged.</summary>
+        public string SourceURL { get; set; }
+
         public bool Write(string filePath)
         {
             try
             {
                 if (ImageStream != null && !string.IsNullOrEmpty(filePath))
                 {
+                    byte[] data = string.IsNullOrEmpty(SourceURL) ? null : ImageSourceURLWriter.AddURL(ImageStream.ToArray(), SourceURL);
+
+                    if (data != null)
+                    {
+                        using (MemoryStream stream = new MemoryStream(data))
+                        {
+                            return stream.WriteToFile(filePath);
+                        }
+                    }
+
                     return ImageStream.WriteToFile(filePath);
                 }
             }

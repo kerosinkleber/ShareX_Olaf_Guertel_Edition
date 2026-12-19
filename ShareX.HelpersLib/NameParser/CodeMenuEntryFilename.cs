@@ -31,6 +31,8 @@ namespace ShareX.HelpersLib
 
         public static readonly CodeMenuEntryFilename t = new CodeMenuEntryFilename("t", Localization.Strings.ReplCodeMenuEntry_t_Title_of_active_window, Localization.Strings.ReplCodeMenuCategory_Window);
         public static readonly CodeMenuEntryFilename pn = new CodeMenuEntryFilename("pn", Localization.Strings.ReplCodeMenuEntry_pn_Process_name_of_active_window, Localization.Strings.ReplCodeMenuCategory_Window);
+        public static readonly CodeMenuEntryFilename url = new CodeMenuEntryFilename("url", Localization.Strings.ReplCodeMenuEntry_url_Browser_URL, Localization.Strings.ReplCodeMenuCategory_Window);
+        public static readonly CodeMenuEntryFilename urlhost = new CodeMenuEntryFilename("urlhost", Localization.Strings.ReplCodeMenuEntry_urlhost_Browser_URL_host, Localization.Strings.ReplCodeMenuCategory_Window);
         public static readonly CodeMenuEntryFilename y = new CodeMenuEntryFilename("y", Localization.Strings.ReplCodeMenuEntry_y_Current_year, Localization.Strings.ReplCodeMenuCategory_Date_and_Time);
         public static readonly CodeMenuEntryFilename yy = new CodeMenuEntryFilename("yy", Localization.Strings.ReplCodeMenuEntry_yy_Current_year__2_digits_, Localization.Strings.ReplCodeMenuCategory_Date_and_Time);
         public static readonly CodeMenuEntryFilename mo = new CodeMenuEntryFilename("mo", Localization.Strings.ReplCodeMenuEntry_mo_Current_month, Localization.Strings.ReplCodeMenuCategory_Date_and_Time);

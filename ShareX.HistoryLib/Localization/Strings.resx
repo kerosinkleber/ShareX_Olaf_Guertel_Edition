@@ -72,6 +72,9 @@
   <data name="HistoryWindow_NoItemsMatchCurrentFilters" xml:space="preserve">
     <value>No items match the current filters</value>
   </data>
+  <data name="HistoryWindow_BrowserURL" xml:space="preserve">
+    <value>Browser URL</value>
+  </data>
   <data name="HistoryWindow_ProcessName" xml:space="preserve">
     <value>Process name</value>
   </data>

@@ -622,6 +622,7 @@ namespace ShareX
 
                 nameParser.WindowText = metadata.WindowTitle;
                 nameParser.ProcessName = metadata.ProcessName;
+                nameParser.BrowserURL = metadata.BrowserURL;
             }
 
             if (!string.IsNullOrEmpty(taskSettings.UploadSettings.NameFormatPatternActiveWindow) && !string.IsNullOrEmpty(nameParser.WindowText))
@@ -659,6 +660,7 @@ namespace ShareX
 
                 nameParser.WindowText = metadata.WindowTitle;
                 nameParser.ProcessName = metadata.ProcessName;
+                nameParser.BrowserURL = metadata.BrowserURL;
             }
 
             if (taskSettings != null && taskSettings.OverrideScreenshotsFolder && !string.IsNullOrEmpty(taskSettings.ScreenshotsFolder))
@@ -2932,7 +2934,7 @@ namespace ShareX
             return !string.IsNullOrEmpty(content) && Encoding.UTF8.GetByteCount(content) <= 2952;
         }
 
-        public static void ShowNotificationTip(string text, string title = "ShareX", int duration = -1)
+        public static void ShowNotificationTip(string text, string title = "ShareX", int duration = -1, string url = null, string filePath = null)
         {
             if (duration < 0)
             {
@@ -2950,8 +2952,15 @@ namespace ShareX
                 ActionButtonSize = ApplicationState.DefaultTaskSettings.GeneralSettings.ToastWindowButtonSize,
                 ActionButtons = NotificationActionButton.CloneButtons(ApplicationState.DefaultTaskSettings.GeneralSettings.ToastWindowButtons),
                 Title = title,
-                Text = text
+                Text = text,
+                FilePath = filePath
             };
+
+            if (!string.IsNullOrEmpty(url))
+            {
+                toastConfig.URL = url;
+                toastConfig.LeftClickAction = ToastClickAction.OpenUrl;
+            }
 
             NotificationWindow.Show(toastConfig);
         }

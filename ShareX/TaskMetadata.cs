@@ -63,6 +63,10 @@ namespace ShareX
             }
         }
 
+        public IntPtr WindowHandle { get; set; }
+
+        public string BrowserURL { get; set; }
+
         public TaskMetadata()
         {
         }
@@ -76,6 +80,7 @@ namespace ShareX
         {
             if (windowInfo != null)
             {
+                WindowHandle = windowInfo.Handle;
                 WindowTitle = windowInfo.Text;
                 ProcessName = windowInfo.ProcessName;
             }

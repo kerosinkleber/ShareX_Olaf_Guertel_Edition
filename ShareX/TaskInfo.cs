@@ -183,6 +183,11 @@ namespace ShareX
                     tags.Add("ProcessName", Metadata.ProcessName);
                 }
 
+                if (!string.IsNullOrEmpty(Metadata.BrowserURL))
+                {
+                    tags.Add("BrowserURL", Metadata.BrowserURL);
+                }
+
                 if (tags.Count > 0)
                 {
                     return tags;

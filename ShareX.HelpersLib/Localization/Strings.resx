@@ -118,6 +118,9 @@
   <data name="AfterCaptureTasks_SendImageToPrinter" xml:space="preserve">
     <value>Print image</value>
   </data>
+  <data name="AfterCaptureTasks_SendToResearchTool" xml:space="preserve">
+    <value>Send to Hirn³</value>
+  </data>
   <data name="AfterCaptureTasks_ShowAfterCaptureWindow" xml:space="preserve">
     <value>Show "After capture" window</value>
   </data>
@@ -1193,6 +1196,12 @@ Do you still want to run it?</value>
   </data>
   <data name="ReplCodeMenuEntry_pm_Gets_AM_PM" xml:space="preserve">
     <value>AM/PM</value>
+  </data>
+  <data name="ReplCodeMenuEntry_url_Browser_URL" xml:space="preserve">
+    <value>Browser URL</value>
+  </data>
+  <data name="ReplCodeMenuEntry_urlhost_Browser_URL_host" xml:space="preserve">
+    <value>Browser URL host</value>
   </data>
   <data name="ReplCodeMenuEntry_pn_Process_name_of_active_window" xml:space="preserve">
     <value>Process name of window</value>

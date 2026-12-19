@@ -50,6 +50,7 @@ namespace ShareX.HelpersLib
         public int ImageHeight { get; set; } // %height
         public string WindowText { get; set; } // %t
         public string ProcessName { get; set; } // %pn
+        public string BrowserURL { get; set; } // %url, %urlhost
         public TimeZoneInfo CustomTimeZone { get; set; }
 
         // %rf reads from the local file system and must only be enabled for trusted patterns.
@@ -316,6 +317,10 @@ namespace ShareX.HelpersLib
             result = result.ReplaceAll(CodeMenuEntryFilename.guid.ToPrefixString().ToUpperInvariant(), () => Guid.NewGuid().ToString().ToUpperInvariant());
             result = result.ReplaceAll(CodeMenuEntryFilename.remoji.ToPrefixString(), () => RandomCrypto.Pick(Emoji.Emojis));
 
+            // Replaced last because an encoded URL can contain text such as "%d0", which looks like a name pattern.
+            result = result.Replace(CodeMenuEntryFilename.urlhost.ToPrefixString(), BrowserURLReader.GetHost(BrowserURL));
+            result = result.Replace(CodeMenuEntryFilename.url.ToPrefixString(), GetBrowserURLText());
+
             if (Type == NameParserType.FileName)
             {
                 result = FileHelpers.SanitizeFileName(result);
@@ -335,6 +340,22 @@ namespace ShareX.HelpersLib
             }
 
             return result;
+        }
+
+        private string GetBrowserURLText()
+        {
+            if (string.IsNullOrEmpty(BrowserURL))
+            {
+                return "";
+            }
+
+            if (Type != NameParserType.FileName && Type != NameParserType.FilePath)
+            {
+                return BrowserURL;
+            }
+
+            string text = BrowserURLReader.ToFileName(BrowserURL);
+            return MaxTitleLength > 0 ? text.Truncate(MaxTitleLength) : text;
         }
 
         private string SanitizeInput(string input)

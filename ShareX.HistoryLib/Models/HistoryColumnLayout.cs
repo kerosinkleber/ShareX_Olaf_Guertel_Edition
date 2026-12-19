@@ -46,6 +46,7 @@ public enum HistoryColumn
     ShortenedURL,
     ProcessName,
     WindowTitle,
+    BrowserURL,
     Tag
 }
 
@@ -77,6 +78,7 @@ public sealed class HistoryColumnLayout
         [HistoryColumn.ShortenedURL] = new(false, 180),
         [HistoryColumn.ProcessName] = new(false, 110),
         [HistoryColumn.WindowTitle] = new(false, 200),
+        [HistoryColumn.BrowserURL] = new(true, 250),
         [HistoryColumn.Tag] = new(false, 120)
     };
 

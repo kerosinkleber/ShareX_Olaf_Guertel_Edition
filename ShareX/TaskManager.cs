@@ -263,7 +263,11 @@ namespace ShareX
                                     }
                                 }
 
-                                if (info.TaskSettings.GeneralSettings.ShowToastNotificationAfterTaskCompleted &&
+                                // This notification would replace the one that says whether sending to the research tool worked.
+                                bool researchToolNotification = info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.SendToResearchTool) &&
+                                    info.DataType == EDataType.Image && !info.IsUploadJob;
+
+                                if (info.TaskSettings.GeneralSettings.ShowToastNotificationAfterTaskCompleted && !researchToolNotification &&
                                     (!string.IsNullOrEmpty(result) || task.Image != null) &&
                                     (!info.TaskSettings.GeneralSettings.DisableNotificationsOnFullscreen || !CaptureHelpers.IsActiveWindowFullscreen()))
                                 {

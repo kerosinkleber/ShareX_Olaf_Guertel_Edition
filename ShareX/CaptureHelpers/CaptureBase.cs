@@ -35,6 +35,9 @@ namespace ShareX
         public bool AllowAutoHideForm { get; set; } = true;
         public bool AllowAnnotation { get; set; } = true;
 
+        /// <summary>False if the screen is captured later than the start of the capture.</summary>
+        protected virtual bool ReadBrowserURLAtStart => true;
+
         public void Capture(bool autoHideForm)
         {
             Capture(null, autoHideForm);
@@ -113,7 +116,17 @@ namespace ShareX
             try
             {
                 AllowAnnotation = true;
+                bool captureBrowserURL = taskSettings.AdvancedSettings.CaptureBrowserURL;
+                BrowserURLSnapshot browserURLs = captureBrowserURL && ReadBrowserURLAtStart ? new BrowserURLSnapshot() : null;
+
                 metadata = await ExecuteAsync(taskSettings);
+
+                if (captureBrowserURL && metadata?.Image != null && BrowserURLReader.IsBrowserWindow(metadata.WindowHandle))
+                {
+                    browserURLs ??= new BrowserURLSnapshot();
+                    string url = await browserURLs.GetURLAsync(metadata.WindowHandle);
+                    metadata.BrowserURL = taskSettings.AdvancedSettings.BrowserURLRemoveQuery ? BrowserURLReader.RemoveQuery(url) : url;
+                }
             }
             catch (Exception ex)
             {

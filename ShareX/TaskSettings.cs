@@ -523,6 +523,21 @@ namespace ShareX
         [Category("Capture"), DefaultValue(false), Description("Disable annotation support in region capture.")]
         public bool RegionCaptureDisableAnnotation { get; set; }
 
+        [Category("Capture"), DefaultValue(true), DisplayName("Capture browser URL"), Description("Read the URL of the captured browser window for %url, %urlhost and history.")]
+        public bool CaptureBrowserURL { get; set; }
+
+        [Category("Capture"), DefaultValue(false), DisplayName("Remove query from browser URL"), Description("Remove everything after \"?\" or \"#\" from the browser URL, because it can contain private information.")]
+        public bool BrowserURLRemoveQuery { get; set; }
+
+        [Category("Capture"), DefaultValue(true), DisplayName("Save browser URL in image metadata"), Description("Add the browser URL to saved PNG and JPEG files. Uploaded image data does not include it.")]
+        public bool SaveBrowserURLInImage { get; set; }
+
+        [Category("Capture"), DefaultValue("http://127.0.0.1:8765/"), DisplayName("Hirn³ address"), Description("Address of Hirn³ for the after capture task \"Send to Hirn³\". It must be on this computer.")]
+        public string ResearchToolURL { get; set; }
+
+        [Category("Capture"), DefaultValue(@"G:\notebook\research-browser"), DisplayName("Hirn³ folder"), Description("Folder with the app.py of Hirn³. It is started from there when it is not running. Leave empty to never start it.")]
+        public string ResearchToolFolder { get; set; }
+
         [Category("Upload"), Description("Files with these file extensions will be uploaded using image uploader.")]
         public List<string> ImageExtensions { get; set; }
 

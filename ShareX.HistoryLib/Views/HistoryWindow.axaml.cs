@@ -663,6 +663,7 @@ public partial class HistoryWindow : Window
         HistoryColumn.ShortenedURL => Strings.HistoryWindows_Shortened_URL,
         HistoryColumn.ProcessName => Strings.HistoryWindow_ProcessName,
         HistoryColumn.WindowTitle => Strings.HistoryWindow_WindowTitle,
+        HistoryColumn.BrowserURL => Strings.HistoryWindow_BrowserURL,
         HistoryColumn.Tag => Strings.HistoryWindow_Tag,
         _ => column.ToString()
     };
